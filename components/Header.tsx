@@ -56,7 +56,7 @@ export default function Header({
             <OfferOpen>
               <Link
                 href={ctaHref}
-                className="rounded-full bg-vino-600 px-4 py-2 text-sm font-semibold text-white hover:bg-vino-800 transition-colors shadow-sm"
+                className="btn-vino btn-shine rounded-full px-4 py-2 text-sm font-semibold"
               >
                 {ctaLabel}
               </Link>

@@ -15,7 +15,13 @@ import Footer from "@/components/Footer";
 import FieldLines from "@/components/FieldLines";
 import MagneticButton from "@/components/MagneticButton";
 import Counter from "@/components/Counter";
-import { Reveal, WordReveal } from "@/components/Reveal";
+import {
+  ClipReveal,
+  ParallaxPair,
+  Reveal,
+  SectionHeading,
+  Stagger,
+} from "@/components/Reveal";
 import BookStack from "@/components/BookStack";
 import TiltCard from "@/components/TiltCard";
 import StartPathTabs from "@/components/StartPathTabs";
@@ -82,7 +88,7 @@ export default function HomePage() {
 
       <Header ctaHref="/pack" ctaLabel="Pack 2027 (-50%)" />
 
-      <main>
+      <main className="overflow-x-clip">
         {/* 1. Hero */}
         <section className="relative overflow-hidden bg-vino-50 pt-14 pb-20 sm:pt-20 sm:pb-28">
           <FieldLines />
@@ -117,7 +123,7 @@ export default function HomePage() {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="relative mx-auto max-w-sm aspect-[3/4] rounded-3xl overflow-hidden shadow-2xl border border-vino-200 bg-white">
+              <ClipReveal className="relative mx-auto max-w-sm aspect-[3/4] rounded-3xl overflow-hidden shadow-2xl border border-vino-200 bg-white">
                 <Image
                   src="/img/bencio.webp"
                   alt="Bencio Lingán con imanes de biomagnetismo"
@@ -134,14 +140,14 @@ export default function HomePage() {
                     +20,000 terapias realizadas
                   </p>
                 </div>
-              </div>
+              </ClipReveal>
             </div>
           </div>
         </section>
 
         {/* 2. Barra de credenciales */}
         <section className="border-y border-vino-200 bg-white py-8">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+          <Stagger className="mx-auto max-w-6xl px-4 sm:px-6 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
             <div>
               <p className="font-serif text-3xl sm:text-4xl font-bold text-vino-600">
                 <Counter end={20000} prefix="+" />
@@ -174,7 +180,7 @@ export default function HomePage() {
                 Asesoría en vivo (curso y manual)
               </p>
             </div>
-          </div>
+          </Stagger>
         </section>
 
         {/* 3. Quién es Bencio */}
@@ -182,13 +188,9 @@ export default function HomePage() {
           <div className="mx-auto max-w-5xl px-4 sm:px-6">
             <Reveal>
               <div className="rounded-3xl bg-white border border-vino-200 p-8 sm:p-12 shadow-sm">
-                <span className="text-xs font-bold uppercase tracking-widest text-vino-600">
-                  Sobre el autor
-                </span>
-                <WordReveal
-                  text="Enseñar biomagnetismo sin rodeos ni dogmas"
-                  as="h2"
-                  className="mt-3 font-serif text-3xl sm:text-4xl font-bold text-tinta"
+                <SectionHeading
+                  eyebrow="Sobre el autor"
+                  title="Enseñar biomagnetismo sin rodeos ni dogmas"
                 />
                 <div className="mt-5 grid gap-6 md:grid-cols-2 text-gris leading-relaxed">
                   <p>
@@ -232,8 +234,12 @@ export default function HomePage() {
 
         {/* 4. Destacado Pack de Salud 2027 */}
         <OfferOpen>
-          <section className="py-16 sm:py-24 bg-vino-800 text-white overflow-hidden">
-            <div className="mx-auto max-w-6xl px-4 sm:px-6 grid gap-10 lg:grid-cols-12 items-center">
+          <section className="relative py-16 sm:py-24 bg-vino-800 text-white overflow-hidden">
+            <div
+              aria-hidden="true"
+              className="aurora-glow pointer-events-none absolute -left-24 top-1/2 -translate-y-1/2 h-[420px] w-[420px] rounded-full bg-terracota/30 blur-3xl"
+            />
+            <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 grid gap-10 lg:grid-cols-12 items-center">
               <div className="lg:col-span-6 space-y-5">
                 <span className="inline-block rounded-full bg-white/15 px-3.5 py-1 text-xs font-bold uppercase tracking-widest">
                   Edición especial · {DISCOUNT_PCT}% de descuento
@@ -275,20 +281,14 @@ export default function HomePage() {
         {/* 5. Catálogo */}
         <section id="catalogo" className="py-16 sm:py-24 bg-papel">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="max-w-2xl mb-12">
-              <span className="text-xs font-bold uppercase tracking-widest text-vino-600">
-                Catálogo educativo
-              </span>
-              <h2 className="mt-2 font-serif text-3xl sm:text-5xl font-bold text-tinta">
-                Todos los libros, guías y cursos
-              </h2>
-              <p className="mt-2 text-gris">
-                Elige el formato que mejor se adapte a tu momento actual de
-                aprendizaje.
-              </p>
-            </div>
+            <SectionHeading
+              eyebrow="Catálogo educativo"
+              title="Todos los libros, guías y cursos"
+              text="Elige el formato que mejor se adapte a tu momento actual de aprendizaje."
+              className="mb-12"
+            />
 
-            <div className="grid gap-6 md:grid-cols-2">
+            <Stagger className="grid gap-6 md:grid-cols-2">
               {/* Card 1: Pack */}
               <TiltCard className="rounded-3xl border-2 border-vino-600/30 bg-white p-7 sm:p-8 shadow-sm flex flex-col justify-between">
                 <div>
@@ -314,7 +314,7 @@ export default function HomePage() {
                   </span>
                   <Link
                     href="/pack"
-                    className="rounded-full bg-vino-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-vino-800 transition-colors"
+                    className="btn-vino btn-shine rounded-full px-5 py-2.5 text-sm font-semibold"
                   >
                     Ver página del pack →
                   </Link>
@@ -425,21 +425,18 @@ export default function HomePage() {
                   </a>
                 </div>
               </TiltCard>
-            </div>
+            </Stagger>
           </div>
         </section>
 
         {/* 6. ¿Por dónde empiezo? */}
         <section className="py-16 sm:py-24 bg-vino-50 border-y border-vino-200">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="max-w-2xl mb-8">
-              <span className="text-xs font-bold uppercase tracking-widest text-vino-600">
-                Guía rápida
-              </span>
-              <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-bold text-tinta">
-                ¿Por dónde empiezo?
-              </h2>
-            </div>
+            <SectionHeading
+              eyebrow="Guía rápida"
+              title="¿Por dónde empiezo?"
+              className="mb-8"
+            />
             <StartPathTabs />
           </div>
         </section>
@@ -448,12 +445,10 @@ export default function HomePage() {
         <section className="py-16 sm:py-24 bg-white">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 grid gap-10 lg:grid-cols-12 items-center">
             <div className="lg:col-span-6 space-y-4">
-              <span className="text-xs font-bold uppercase tracking-widest text-vino-600">
-                En palabras simples
-              </span>
-              <h2 className="font-serif text-3xl sm:text-4xl font-bold text-tinta">
-                ¿Qué es el biomagnetismo y cómo funciona una sesión?
-              </h2>
+              <SectionHeading
+                eyebrow="En palabras simples"
+                title="¿Qué es el biomagnetismo y cómo funciona una sesión?"
+              />
               <p className="text-gris leading-relaxed">
                 El biomagnetismo es una práctica complementaria que utiliza
                 imanes colocados en puntos específicos del cuerpo, siempre{" "}
@@ -472,8 +467,11 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="lg:col-span-6 grid grid-cols-2 gap-4">
-              <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-vino-200 shadow-sm">
+            <ParallaxPair className="lg:col-span-6 grid grid-cols-2 gap-4">
+              <div
+                data-parallax
+                className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-vino-200 shadow-sm"
+              >
                 <Image
                   src="/img/inside/protocolos-1.webp"
                   alt="Ejemplo visual de ubicación de imanes"
@@ -482,7 +480,10 @@ export default function HomePage() {
                   className="object-cover"
                 />
               </div>
-              <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-vino-200 shadow-sm mt-6">
+              <div
+                data-parallax
+                className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-vino-200 shadow-sm mt-6"
+              >
                 <Image
                   src="/img/inside/biomagnetismo-1.webp"
                   alt="Explicación visual del rastreo con imanes"
@@ -491,21 +492,19 @@ export default function HomePage() {
                   className="object-cover"
                 />
               </div>
-            </div>
+            </ParallaxPair>
           </div>
         </section>
 
         {/* 8. FAQ */}
         <section className="py-16 sm:py-24 bg-papel border-t border-vino-200">
           <div className="mx-auto max-w-3xl px-4 sm:px-6">
-            <div className="text-center mb-10">
-              <span className="text-xs font-bold uppercase tracking-widest text-vino-600">
-                Dudas comunes
-              </span>
-              <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-bold text-tinta">
-                Preguntas frecuentes
-              </h2>
-            </div>
+            <SectionHeading
+              eyebrow="Dudas comunes"
+              title="Preguntas frecuentes"
+              align="center"
+              className="mb-10"
+            />
             <FaqAccordion items={HOME_FAQS} />
           </div>
         </section>

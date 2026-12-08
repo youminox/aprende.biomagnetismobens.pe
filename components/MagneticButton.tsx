@@ -47,10 +47,8 @@ export default function MagneticButton({
   const base =
     "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vino-600 cursor-pointer select-none";
   const styles = {
-    primary:
-      "bg-vino-600 text-white hover:bg-vino-800 shadow-lg shadow-vino-600/20 px-7 py-3.5 text-base sm:text-lg",
-    secondary:
-      "bg-white text-vino-800 hover:bg-vino-50 shadow-md px-7 py-3.5 text-base sm:text-lg",
+    primary: "btn-vino btn-shine px-7 py-3.5 text-base sm:text-lg",
+    secondary: "btn-blanco btn-shine px-7 py-3.5 text-base sm:text-lg",
     outline:
       "border-2 border-vino-600/30 text-tinta hover:border-vino-600 hover:bg-vino-50 px-6 py-3 text-base",
   };

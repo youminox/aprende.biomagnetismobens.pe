@@ -51,7 +51,7 @@ export function StickyMobileCTA() {
         <a
           href={HOTMART_PACK_URL}
           onClick={() => trackCheckout("sticky-mobile")}
-          className="rounded-full bg-vino-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-vino-800"
+          className="btn-vino btn-shine rounded-full px-5 py-2.5 text-sm font-bold"
         >
           Quiero mi pack →
         </a>

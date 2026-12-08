@@ -1,13 +1,43 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 import { BOOKS, TEAMS, TeamId } from "@/lib/config";
+
+gsap.registerPlugin(useGSAP);
 
 export default function TeamSelector() {
   const [selected, setSelected] = useState<TeamId>("biomagnetismo");
+  const cardRef = useRef<HTMLDivElement>(null);
   const team = TEAMS[selected];
   const recommendedBook = BOOKS.find((b) => b.id === team.bookId) ?? BOOKS[0];
+
+  useGSAP(
+    () => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const el = cardRef.current;
+      if (!el) return;
+      const cover = el.querySelector(".team-cover");
+      const promo = el.querySelector(".team-promo");
+      if (cover) {
+        gsap.fromTo(
+          cover,
+          { rotationY: -90, opacity: 0 },
+          { rotationY: 0, opacity: 1, duration: 0.5, ease: "power2.out" }
+        );
+      }
+      if (promo) {
+        gsap.fromTo(
+          promo,
+          { scale: 0.94, opacity: 0 },
+          { scale: 1, opacity: 1, duration: 0.45, ease: "power2.out" }
+        );
+      }
+    },
+    { scope: cardRef, dependencies: [selected] }
+  );
 
   return (
     <section
@@ -61,8 +91,11 @@ export default function TeamSelector() {
         </div>
 
         {/* Recommendation card */}
-        <div className="mt-8 grid gap-8 lg:grid-cols-12 items-center rounded-3xl bg-white p-6 sm:p-10 shadow-sm border border-black/5">
-          <div className="lg:col-span-7 space-y-4">
+        <div
+          ref={cardRef}
+          className="mt-8 grid gap-8 lg:grid-cols-12 items-center rounded-3xl bg-white p-6 sm:p-10 shadow-sm border border-black/5"
+        >
+          <div key={selected} className="lg:col-span-7 space-y-4 fade-swap">
             <p
               className="text-xs font-bold uppercase tracking-widest transition-colors duration-300"
               style={{ color: team.accentHex }}
@@ -86,7 +119,10 @@ export default function TeamSelector() {
           </div>
 
           <div className="lg:col-span-5 flex items-center justify-center gap-4">
-            <div className="relative w-36 sm:w-44 aspect-[3/4] rounded-xl overflow-hidden book-shadow border border-black/10 shrink-0">
+            <div
+              key={`cover-${selected}`}
+              className="team-cover relative w-36 sm:w-44 aspect-[3/4] rounded-xl overflow-hidden book-shadow border border-black/10 shrink-0"
+            >
               <Image
                 src={recommendedBook.cover}
                 alt={recommendedBook.title}
@@ -95,7 +131,10 @@ export default function TeamSelector() {
                 className="object-cover"
               />
             </div>
-            <div className="relative w-40 sm:w-48 aspect-square rounded-2xl overflow-hidden border border-black/10 shadow-sm hidden sm:block">
+            <div
+              key={`promo-${selected}`}
+              className="team-promo relative w-40 sm:w-48 aspect-square rounded-2xl overflow-hidden border border-black/10 shadow-sm hidden sm:block"
+            >
               <Image
                 src={team.promoImg}
                 alt={team.name}

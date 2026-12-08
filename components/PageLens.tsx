@@ -2,6 +2,7 @@
 
 import React, { useRef, useState } from "react";
 import Image from "next/image";
+import { SectionHeading } from "./Reveal";
 
 const SAMPLES = [
   {
@@ -55,18 +56,11 @@ export default function PageLens() {
   return (
     <section className="py-16 sm:py-24 paper-bg">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="max-w-2xl">
-          <span className="text-xs font-bold uppercase tracking-widest text-vino-600">
-            Así se ven por dentro
-          </span>
-          <h2 className="mt-2 font-serif text-3xl sm:text-5xl font-bold text-tinta">
-            Pasa el cursor o el dedo para acercarte
-          </h2>
-          <p className="mt-2 text-gris">
-            Páginas reales extraídas directamente de los PDFs del pack. Nada de
-            portadas vacías: gráficos, mapas y texto listo para leer.
-          </p>
-        </div>
+        <SectionHeading
+          eyebrow="Así se ven por dentro"
+          title="Pasa el cursor o el dedo para acercarte"
+          text="Páginas reales extraídas directamente de los PDFs del pack. Nada de portadas vacías: gráficos, mapas y texto listo para leer."
+        />
 
         {/* Tabs */}
         <div className="mt-7 flex flex-wrap gap-2">
@@ -100,11 +94,12 @@ export default function PageLens() {
               className="relative aspect-[4/3] sm:aspect-[16/11] w-full overflow-hidden rounded-2xl border border-vino-300 bg-white shadow-lg cursor-zoom-in select-none"
             >
               <Image
+                key={current.id}
                 src={current.src}
                 alt={current.label}
                 fill
                 sizes="(max-width: 1024px) 100vw, 760px"
-                className="object-contain p-2 sm:p-4 transition-transform duration-150"
+                className="object-contain p-2 sm:p-4 transition-transform duration-150 fade-swap"
                 style={
                   lens.active
                     ? {
@@ -134,13 +129,14 @@ export default function PageLens() {
           {/* 3 visual mockups from Bencio */}
           <div className="lg:col-span-4 grid grid-cols-3 lg:grid-cols-1 gap-3">
             {[
-              { src: "/img/promo/biomagnetismo.webp", alt: "Así se ve el biomagnetismo por dentro" },
-              { src: "/img/promo/nutricion.webp", alt: "Empieza el 2027 explorando la salud" },
-              { src: "/img/promo/emociones.webp", alt: "Diccionario de biodescodificación por dentro" },
+              { src: "/img/promo/biomagnetismo.webp", alt: "Así se ve el biomagnetismo por dentro", delay: "0s" },
+              { src: "/img/promo/nutricion.webp", alt: "Empieza el 2027 explorando la salud", delay: "1.2s" },
+              { src: "/img/promo/emociones.webp", alt: "Diccionario de biodescodificación por dentro", delay: "2.4s" },
             ].map((p) => (
               <div
                 key={p.src}
-                className="relative aspect-square lg:aspect-[16/10] rounded-xl overflow-hidden border border-vino-200 bg-white shadow-sm"
+                style={{ animationDelay: p.delay }}
+                className="floaty relative aspect-square lg:aspect-[16/10] rounded-xl overflow-hidden border border-vino-200 bg-white shadow-sm"
               >
                 <Image
                   src={p.src}

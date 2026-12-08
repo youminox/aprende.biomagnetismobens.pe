@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { BOOKS, BONUS } from "@/lib/config";
+import { SectionHeading } from "./Reveal";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -16,13 +17,27 @@ export default function HorizontalBooks() {
   useGSAP(
     () => {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const track = trackRef.current;
+      const section = sectionRef.current;
+      if (!track || !section) return;
+
+      const cards = gsap.utils.toArray<HTMLElement>(track.children);
+      gsap.from(cards, {
+        y: 28,
+        opacity: 0,
+        stagger: 0.08,
+        duration: 0.65,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: track,
+          start: "top 86%",
+          once: true,
+        },
+      });
+
       const mm = gsap.matchMedia();
 
       mm.add("(min-width: 1024px)", () => {
-        const track = trackRef.current;
-        const section = sectionRef.current;
-        if (!track || !section) return;
-
         const getDistance = () => Math.max(0, track.scrollWidth - window.innerWidth + 120);
 
         gsap.to(track, {
@@ -50,16 +65,11 @@ export default function HorizontalBooks() {
       className="relative overflow-hidden bg-papel py-16 sm:py-24 border-y border-vino-200"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 mb-10">
-        <span className="text-xs font-bold uppercase tracking-widest text-vino-600">
-          Los 7 libros en PDF + 1 bonus
-        </span>
-        <h2 className="mt-2 font-serif text-3xl sm:text-5xl font-bold text-tinta">
-          Todo lo que viene en tu descarga
-        </h2>
-        <p className="mt-2 text-gris max-w-xl">
-          En escritorio, sigue bajando para recorrer cada libro. En celular,
-          desliza hacia los lados.
-        </p>
+        <SectionHeading
+          eyebrow="Los 7 libros en PDF + 1 bonus"
+          title="Todo lo que viene en tu descarga"
+          text="En escritorio, sigue bajando para recorrer cada libro. En celular, desliza hacia los lados."
+        />
       </div>
 
       {/* Track: horizontal scroll-snap on mobile, GSAP pinned track on lg+ */}

@@ -68,7 +68,7 @@ export default function StartPathTabs() {
         })}
       </div>
 
-      <div className="mt-8 grid gap-6 md:grid-cols-12 items-center">
+      <div key={current.id} className="mt-8 grid gap-6 md:grid-cols-12 items-center fade-swap">
         <div className="md:col-span-8 space-y-3">
           <h3 className="font-serif text-2xl sm:text-3xl font-bold text-tinta">
             {current.title}
@@ -82,14 +82,14 @@ export default function StartPathTabs() {
               href={current.primaryHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full bg-vino-600 px-6 py-3 text-sm font-semibold text-white hover:bg-vino-800 transition-colors shadow-sm"
+              className="btn-vino btn-shine rounded-full px-6 py-3 text-sm font-semibold"
             >
               {current.primaryLabel} →
             </a>
           ) : (
             <Link
               href={current.primaryHref}
-              className="rounded-full bg-vino-600 px-6 py-3 text-sm font-semibold text-white hover:bg-vino-800 transition-colors shadow-sm"
+              className="btn-vino btn-shine rounded-full px-6 py-3 text-sm font-semibold"
             >
               {current.primaryLabel} →
             </Link>

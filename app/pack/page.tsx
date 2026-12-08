@@ -26,11 +26,14 @@ import BookStack from "@/components/BookStack";
 import TeamSelector from "@/components/TeamSelector";
 import HorizontalBooks from "@/components/HorizontalBooks";
 import PageLens from "@/components/PageLens";
-import { Reveal, WordReveal } from "@/components/Reveal";
+import { ClipReveal, Reveal, SectionHeading, Stagger, WordReveal } from "@/components/Reveal";
 import Counter from "@/components/Counter";
 import FieldLines from "@/components/FieldLines";
 import FaqAccordion, { FaqItem } from "@/components/FaqAccordion";
 import { StickyMobileCTA, WhatsAppFloat } from "@/components/StickyBars";
+import PriceReveal from "@/components/PriceReveal";
+import StepsLine from "@/components/StepsLine";
+import GuaranteeSeal from "@/components/GuaranteeSeal";
 
 export const metadata: Metadata = {
   title: "Pack de Salud 2027 · 7 libros en PDF + Bonus",
@@ -116,7 +119,7 @@ export default function PackPage() {
 
       <Header ctaHref={HOTMART_PACK_URL} ctaLabel={`Comprar US$ ${PRICE}`} />
 
-      <main>
+      <main className="overflow-x-clip">
         {/* Closed banner when DEADLINE has passed (or ?estado=cerrado in dev) */}
         <OfferClosed>
           <section className="bg-vino-950 text-white py-20 px-4 text-center">
@@ -176,17 +179,11 @@ export default function PackPage() {
 
               <OfferOpen>
                 <div className="rounded-2xl border border-vino-200 bg-white/90 p-5 backdrop-blur-sm shadow-sm max-w-md">
-                  <div className="flex items-baseline gap-3">
-                    <span className="text-sm text-gris line-through">
-                      US$ {PRICE_BEFORE.toFixed(2)}
-                    </span>
-                    <span className="font-serif text-4xl font-bold text-vino-600">
-                      US$ {PRICE.toFixed(2)}
-                    </span>
-                    <span className="rounded-full bg-vino-100 px-2.5 py-0.5 text-xs font-bold text-vino-800">
-                      -{DISCOUNT_PCT}% fin de año
-                    </span>
-                  </div>
+                  <PriceReveal
+                    before={PRICE_BEFORE}
+                    now={PRICE}
+                    badge={`-${DISCOUNT_PCT}% fin de año`}
+                  />
                   <p className="mt-1 text-xs text-gris">
                     Pago único · Descarga inmediata vía Hotmart · Solo hasta el
                     31 de diciembre de 2026
@@ -218,7 +215,7 @@ export default function PackPage() {
 
         {/* 2. Chips de datos + Marquee (estilo prunex1) */}
         <section className="border-y border-vino-200 bg-white py-8">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
+          <Stagger className="mx-auto max-w-6xl px-4 sm:px-6 grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
             <div>
               <p className="font-serif text-3xl sm:text-4xl font-bold text-vino-600">
                 <Counter end={7} />
@@ -245,7 +242,7 @@ export default function PackPage() {
                 Descarga inmediata
               </p>
             </div>
-          </div>
+          </Stagger>
 
           <div className="mt-6 overflow-hidden border-t border-vino-100 pt-4">
             <div className="animate-marquee gap-8 text-xs font-bold uppercase tracking-widest text-gris/80">
@@ -291,14 +288,11 @@ export default function PackPage() {
         {/* 6. Para quién es / Para quién no es */}
         <section className="py-16 sm:py-24 bg-white border-y border-vino-200">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="max-w-2xl mb-10">
-              <span className="text-xs font-bold uppercase tracking-widest text-vino-600">
-                Sin rodeos
-              </span>
-              <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-bold text-tinta">
-                ¿Este pack es para ti?
-              </h2>
-            </div>
+            <SectionHeading
+              eyebrow="Sin rodeos"
+              title="¿Este pack es para ti?"
+              className="mb-10"
+            />
 
             <div className="grid gap-6 md:grid-cols-2">
               <Reveal direction="left">
@@ -306,30 +300,30 @@ export default function PackPage() {
                   <h3 className="font-serif text-2xl font-bold text-vino-800">
                     ✓ Es para ti si…
                   </h3>
-                  <ul className="mt-5 space-y-3 text-tinta/90">
-                    <li className="flex gap-3">
+                  <Stagger className="mt-5 space-y-3 text-tinta/90">
+                    <div data-stagger className="flex gap-3">
                       <span className="text-vino-600 font-bold">→</span>
                       <span>
                         Tienes curiosidad por el biomagnetismo, la
                         biodescodificación o la nutrición y quieres empezar
                         desde cero.
                       </span>
-                    </li>
-                    <li className="flex gap-3">
+                    </div>
+                    <div data-stagger className="flex gap-3">
                       <span className="text-vino-600 font-bold">→</span>
                       <span>
                         Prefieres materiales visuales con mapas e ilustraciones
                         antes que libros llenos de tecnicismos.
                       </span>
-                    </li>
-                    <li className="flex gap-3">
+                    </div>
+                    <div data-stagger className="flex gap-3">
                       <span className="text-vino-600 font-bold">→</span>
                       <span>
                         Ya estudias o practicas terapias y buscas un compendio
                         rápido de consulta para tener en tu tablet o PC.
                       </span>
-                    </li>
-                  </ul>
+                    </div>
+                  </Stagger>
                 </div>
               </Reveal>
 
@@ -338,29 +332,29 @@ export default function PackPage() {
                   <h3 className="font-serif text-2xl font-bold text-tinta">
                     ✕ No es para ti si…
                   </h3>
-                  <ul className="mt-5 space-y-3 text-gris">
-                    <li className="flex gap-3">
+                  <Stagger className="mt-5 space-y-3 text-gris">
+                    <div data-stagger className="flex gap-3">
                       <span className="font-bold">•</span>
                       <span>
                         Buscas un libro impreso enviado a domicilio (el pack es
                         100% PDF digital).
                       </span>
-                    </li>
-                    <li className="flex gap-3">
+                    </div>
+                    <div data-stagger className="flex gap-3">
                       <span className="font-bold">•</span>
                       <span>
                         Esperas promesas mágicas o sustituir un diagnóstico y
                         tratamiento médico profesional.
                       </span>
-                    </li>
-                    <li className="flex gap-3">
+                    </div>
+                    <div data-stagger className="flex gap-3">
                       <span className="font-bold">•</span>
                       <span>
                         Buscas un curso en video con clases en vivo (para eso
                         está la formación completa de Bencio).
                       </span>
-                    </li>
-                  </ul>
+                    </div>
+                  </Stagger>
                 </div>
               </Reveal>
             </div>
@@ -370,7 +364,7 @@ export default function PackPage() {
         {/* 7. Quién está detrás */}
         <section className="py-16 sm:py-24 bg-papel">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 grid gap-10 lg:grid-cols-12 items-center">
-            <Reveal className="lg:col-span-5" direction="left">
+            <ClipReveal parallax className="lg:col-span-5">
               <div className="relative mx-auto max-w-sm aspect-[3/4] rounded-3xl overflow-hidden shadow-xl border border-vino-200">
                 <Image
                   src="/img/bencio.webp"
@@ -380,7 +374,7 @@ export default function PackPage() {
                   className="object-cover"
                 />
               </div>
-            </Reveal>
+            </ClipReveal>
 
             <div className="lg:col-span-7 space-y-5">
               <span className="text-xs font-bold uppercase tracking-widest text-vino-600">
@@ -421,20 +415,20 @@ export default function PackPage() {
         {/* 8. Resumen de qué incluye + Precio */}
         <section className="py-16 sm:py-24 bg-vino-800 text-white">
           <div className="mx-auto max-w-4xl px-4 sm:px-6">
-            <div className="text-center space-y-3 mb-10">
-              <span className="inline-block rounded-full bg-white/15 px-3.5 py-1 text-xs font-bold uppercase tracking-widest">
-                Todo en una sola descarga
-              </span>
-              <h2 className="font-serif text-3xl sm:text-5xl font-bold">
-                Resumen de tu Pack de Salud 2027
-              </h2>
-            </div>
+            <SectionHeading
+              eyebrow="Todo en una sola descarga"
+              title="Resumen de tu Pack de Salud 2027"
+              align="center"
+              dark
+              className="mb-10"
+            />
 
             <div className="rounded-3xl bg-white text-tinta p-6 sm:p-10 shadow-2xl">
-              <ul className="divide-y divide-vino-100">
+              <Stagger stagger={0.05} className="divide-y divide-vino-100">
                 {BOOKS.map((b, i) => (
-                  <li
+                  <div
                     key={b.id}
+                    data-stagger
                     className="flex items-center justify-between gap-4 py-3.5 text-sm sm:text-base"
                   >
                     <span className="font-semibold">
@@ -443,35 +437,33 @@ export default function PackPage() {
                     <span className="shrink-0 rounded-full bg-vino-50 px-3 py-0.5 text-xs font-bold text-vino-800">
                       {b.pages} págs.
                     </span>
-                  </li>
+                  </div>
                 ))}
-                <li className="flex items-center justify-between gap-4 py-3.5 text-sm sm:text-base bg-vino-50/80 px-3 rounded-xl mt-2">
+                <div
+                  data-stagger
+                  className="flex items-center justify-between gap-4 py-3.5 text-sm sm:text-base bg-vino-50/80 px-3 rounded-xl mt-2"
+                >
                   <span className="font-bold text-vino-800">
                     🎁 {BONUS.title}
                   </span>
                   <span className="shrink-0 rounded-full bg-vino-600 px-3 py-0.5 text-xs font-bold text-white">
                     Gratis
                   </span>
-                </li>
-              </ul>
+                </div>
+              </Stagger>
 
               <OfferOpen>
                 <div className="mt-8 border-t border-vino-200 pt-7 flex flex-col sm:flex-row items-center justify-between gap-6">
                   <div>
-                    <p className="text-sm text-gris">
-                      Precio regular:{" "}
-                      <span className="line-through">
-                        US$ {PRICE_BEFORE.toFixed(2)}
-                      </span>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-gris mb-1">
+                      Precio regular vs hoy
                     </p>
-                    <div className="flex items-baseline gap-2">
-                      <span className="font-serif text-4xl sm:text-5xl font-bold text-vino-600">
-                        US$ {PRICE.toFixed(2)}
-                      </span>
-                      <span className="text-sm font-bold text-vino-800">
-                        ({DISCOUNT_PCT}% OFF)
-                      </span>
-                    </div>
+                    <PriceReveal
+                      before={PRICE_BEFORE}
+                      now={PRICE}
+                      badge={`${DISCOUNT_PCT}% OFF`}
+                      size="lg"
+                    />
                     <p className="text-xs text-gris mt-1">
                       Disponible hasta el 31 de diciembre de 2026
                     </p>
@@ -493,57 +485,20 @@ export default function PackPage() {
         {/* 9. Cómo lo recibes (estilo prunex1) */}
         <section className="py-16 sm:py-24 bg-white">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="text-center max-w-xl mx-auto mb-12">
-              <span className="text-xs font-bold uppercase tracking-widest text-vino-600">
-                Proceso simple
-              </span>
-              <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-bold text-tinta">
-                Tres pasos y ya estás leyendo
-              </h2>
-            </div>
-
-            <div className="grid gap-6 md:grid-cols-3">
-              {[
-                {
-                  step: "01",
-                  title: "Pagas de forma segura",
-                  desc: "Haces clic en el botón y completas tu compra en la plataforma de Hotmart con tu método de pago preferido.",
-                },
-                {
-                  step: "02",
-                  title: "Recibes tu acceso al correo",
-                  desc: "En segundos te llega el enlace oficial de Hotmart a tu email para entrar a tu biblioteca.",
-                },
-                {
-                  step: "03",
-                  title: "Descargas los 7 PDFs",
-                  desc: "Guardas los libros y el póster bonus en tu celular, tablet o computadora para siempre.",
-                },
-              ].map((item) => (
-                <Reveal key={item.step}>
-                  <div className="h-full rounded-3xl border border-vino-200 bg-papel p-7">
-                    <span className="font-serif text-4xl font-bold text-vino-600/35">
-                      {item.step}
-                    </span>
-                    <h3 className="mt-3 font-serif text-xl font-bold text-tinta">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-sm text-gris leading-relaxed">
-                      {item.desc}
-                    </p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
+            <SectionHeading
+              eyebrow="Proceso simple"
+              title="Tres pasos y ya estás leyendo"
+              align="center"
+              className="mb-12"
+            />
+            <StepsLine />
           </div>
         </section>
 
         {/* 10. Garantía Hotmart 7 días */}
         <section className="py-12 bg-vino-50 border-y border-vino-200">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left">
-            <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full border-2 border-vino-600 bg-white font-serif text-2xl font-bold text-vino-600 shadow-sm">
-              7 días
-            </div>
+            <GuaranteeSeal />
             <div>
               <h2 className="font-serif text-2xl font-bold text-tinta">
                 Garantía de satisfacción de 7 días en Hotmart
@@ -560,14 +515,12 @@ export default function PackPage() {
         {/* 11. FAQ */}
         <section className="py-16 sm:py-24 bg-papel">
           <div className="mx-auto max-w-3xl px-4 sm:px-6">
-            <div className="text-center mb-10">
-              <span className="text-xs font-bold uppercase tracking-widest text-vino-600">
-                Resolvemos tus dudas
-              </span>
-              <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-bold text-tinta">
-                Preguntas frecuentes
-              </h2>
-            </div>
+            <SectionHeading
+              eyebrow="Resolvemos tus dudas"
+              title="Preguntas frecuentes"
+              align="center"
+              className="mb-10"
+            />
             <FaqAccordion items={PACK_FAQS} />
           </div>
         </section>
@@ -575,6 +528,10 @@ export default function PackPage() {
         {/* 12. CTA Final */}
         <OfferOpen>
           <section className="relative overflow-hidden bg-vino-950 text-white py-20 sm:py-28">
+            <div
+              aria-hidden="true"
+              className="aurora-glow pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[480px] w-[480px] rounded-full bg-vino-600/30 blur-3xl"
+            />
             <FieldLines stroke="rgba(255, 255, 255, 0.12)" />
             <div className="relative z-10 mx-auto max-w-3xl px-4 sm:px-6 text-center space-y-6">
               <p className="text-xs font-bold uppercase tracking-widest text-vino-300">

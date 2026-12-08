@@ -40,6 +40,7 @@
 
 html {
   scroll-behavior: auto;
+  overflow-x: clip;
 }
 
 body {
@@ -48,10 +49,88 @@ body {
   font-family: var(--font-assistant), ui-sans-serif, system-ui, sans-serif;
   font-size: 18px;
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
+/* Prunex1-inspired shine & gradient-shift CTA buttons */
+@keyframes shine {
+  0%,
+  55% {
+    transform: translateX(-120%);
+  }
+  85%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.5) 48%,
+    transparent 66%
+  );
+  transform: translateX(-120%);
+  animation: shine 3.6s ease-in-out infinite;
+}
+
+.btn-vino {
+  color: #fff;
+  background-image: linear-gradient(135deg, #9f233b 0%, #7d1b2e 50%, #b8452f 100%);
+  background-size: 200% 100%;
+  background-position: 0% 50%;
+  box-shadow:
+    0 14px 30px -14px rgba(159, 35, 59, 0.75),
+    inset 0 1px rgba(255, 255, 255, 0.25);
+  transition:
+    background-position 0.45s ease,
+    box-shadow 0.25s ease,
+    transform 0.18s ease;
+}
+
+.btn-vino:hover {
+  background-position: 100% 50%;
+  box-shadow:
+    0 20px 36px -12px rgba(184, 69, 47, 0.8),
+    inset 0 1px rgba(255, 255, 255, 0.25);
+}
+
+.btn-blanco {
+  color: #7d1b2e;
+  background-image: linear-gradient(135deg, #ffffff 0%, #f8edf0 60%, #f3d9cf 100%);
+  background-size: 200% 100%;
+  background-position: 0% 50%;
+  box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.45);
+  transition:
+    background-position 0.45s ease,
+    box-shadow 0.25s ease,
+    color 0.25s ease,
+    transform 0.18s ease;
+}
+
+.btn-blanco:hover {
+  background-position: 100% 50%;
+  color: #b8452f;
+}
+
+.btn-shine:active {
+  transform: scale(0.98);
+}
+
+/* Marquee animation */
 @keyframes marquee {
   0% {
     transform: translateX(0%);
@@ -71,6 +150,60 @@ body {
   animation-play-state: paused;
 }
 
+/* Subtle section motion utilities */
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.floaty {
+  animation: floaty 5s ease-in-out infinite;
+}
+
+@keyframes spinSlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-slow {
+  animation: spinSlow 18s linear infinite;
+}
+
+@keyframes aurora {
+  0%,
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate(40px, -30px) scale(1.1);
+  }
+}
+
+.aurora-glow {
+  animation: aurora 10s ease-in-out infinite;
+}
+
+@keyframes fadeSwap {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+.fade-swap {
+  animation: fadeSwap 0.35s ease-out;
+}
+
 .book-shadow {
   box-shadow:
     -6px 10px 24px -6px rgba(18, 18, 18, 0.28),
@@ -84,7 +217,15 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
+  .animate-marquee,
+  .floaty,
+  .spin-slow,
+  .aurora-glow,
+  .fade-swap {
     animation: none;
+  }
+  .btn-shine::after {
+    animation: none;
+    display: none;
   }
 }
