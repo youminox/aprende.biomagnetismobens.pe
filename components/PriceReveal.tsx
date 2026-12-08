@@ -4,6 +4,7 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { fmtUSD } from "@/lib/config";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -63,14 +64,14 @@ export default function PriceReveal({
   return (
     <div ref={ref} className="flex flex-wrap items-baseline gap-3">
       <span className="relative inline-block text-sm text-gris font-medium">
-        US$ {before.toFixed(2)}
+        {fmtUSD(before)}
         <span
           aria-hidden="true"
           className="price-strike absolute left-0 right-0 top-1/2 h-[2px] -translate-y-1/2 origin-left bg-vino-600"
         />
       </span>
       <span className={`price-final inline-block ${nowCls}`}>
-        US$ {now.toFixed(2)}
+        {fmtUSD(now)}
       </span>
       {badge && (
         <span className="rounded-full bg-vino-100 px-2.5 py-0.5 text-xs font-bold text-vino-800">

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { HOTMART_PACK_URL, PRICE, trackCheckout } from "@/lib/config";
+import { DISCOUNT_PCT, HOTMART_PACK_URL, PRICE, trackCheckout } from "@/lib/config";
 import { useOffer } from "./OfferContext";
 
 export function WhatsAppFloat({ href }: { href: string }) {
@@ -42,7 +42,7 @@ export function StickyMobileCTA() {
       <div className="flex items-center justify-between gap-3">
         <div>
           <p className="text-[11px] font-bold uppercase tracking-wider text-vino-600">
-            7 libros · 50% off
+            7 libros · {DISCOUNT_PCT}% off
           </p>
           <p className="text-lg font-bold text-tinta leading-none">
             US$ {PRICE.toFixed(2)}

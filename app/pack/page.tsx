@@ -5,6 +5,7 @@ import {
   BOOKS,
   BONUS,
   DISCOUNT_PCT,
+  fmtUSD,
   HOTMART_PACK_URL,
   PRICE,
   PRICE_BEFORE,
@@ -37,13 +38,11 @@ import GuaranteeSeal from "@/components/GuaranteeSeal";
 
 export const metadata: Metadata = {
   title: "Pack de Salud 2027 · 7 libros en PDF + Bonus",
-  description:
-    "Descarga los 7 libros de biomagnetismo, biodescodificación y nutrición en una sola compra. 50% de descuento hasta el 31 de diciembre de 2026.",
+  description: `Descarga los 7 libros de biomagnetismo, biodescodificación y nutrición en una sola compra. ${DISCOUNT_PCT}% de descuento hasta el 31 de diciembre de 2026.`,
   alternates: { canonical: `${SITE_URL}/pack` },
   openGraph: {
     title: "Pack de Salud 2027 · 7 libros en PDF",
-    description:
-      "7 libros en PDF (+1,100 páginas) para conocerte mejor y estudiar biomagnetismo, emociones y nutrición. 50% off hasta el 31 de diciembre.",
+    description: `7 libros en PDF (+1,100 páginas) para conocerte mejor y estudiar biomagnetismo, emociones y nutrición. ${DISCOUNT_PCT}% off hasta el 31 de diciembre.`,
     url: `${SITE_URL}/pack`,
     images: [{ url: "/img/og.webp", width: 1200, height: 630 }],
   },
@@ -63,8 +62,8 @@ const PACK_FAQS: FaqItem[] = [
     a: "Sí, puedes descargarlos en tu dispositivo e imprimir las páginas o fichas que necesites para tu estudio y uso personal.",
   },
   {
-    q: "¿Hasta cuándo está disponible el 50% de descuento?",
-    a: "La oferta de fin de año a US$ 49.99 está disponible únicamente hasta el 31 de diciembre de 2026 (23:59 hora de Perú). Pasada esa fecha, la oferta se cierra.",
+    q: `¿Hasta cuándo está disponible el ${DISCOUNT_PCT}% de descuento?`,
+    a: `La oferta de fin de año a ${fmtUSD(PRICE)} está disponible únicamente hasta el 31 de diciembre de 2026 (23:59 hora de Perú). Pasada esa fecha, la oferta se cierra.`,
   },
   {
     q: "¿Este material sustituye una consulta médica?",
@@ -535,7 +534,7 @@ export default function PackPage() {
             <FieldLines stroke="rgba(255, 255, 255, 0.12)" />
             <div className="relative z-10 mx-auto max-w-3xl px-4 sm:px-6 text-center space-y-6">
               <p className="text-xs font-bold uppercase tracking-widest text-vino-300">
-                Pack de Salud 2027 · 50% de descuento
+                Pack de Salud 2027 · {DISCOUNT_PCT}% de descuento
               </p>
               <h2 className="font-serif text-3xl sm:text-5xl font-bold leading-tight">
                 Que tu deseo de salud y prosperidad para 2027 empiece con algo
@@ -543,8 +542,8 @@ export default function PackPage() {
               </h2>
               <p className="text-vino-200 text-lg">
                 Descarga los 7 libros en PDF + el póster atlas bonus hoy por{" "}
-                <strong className="text-white">US$ {PRICE.toFixed(2)}</strong>{" "}
-                (antes US$ {PRICE_BEFORE.toFixed(2)}).
+                <strong className="text-white">{fmtUSD(PRICE)}</strong>{" "}
+                (antes {fmtUSD(PRICE_BEFORE)}).
               </p>
               <div className="flex justify-center pt-1">
                 <Countdown />

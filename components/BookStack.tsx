@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -10,6 +10,7 @@ import { BOOKS } from "@/lib/config";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const TOTAL = BOOKS.length;
+const INITIAL_FRONT = 3;
 
 function getSlot(idx: number, front: number) {
   return ((idx - front + TOTAL + 3) % TOTAL) - 3;
@@ -18,16 +19,11 @@ function getSlot(idx: number, front: number) {
 export default function BookStack() {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const floatRef = useRef<HTMLDivElement>(null);
-  const [front, setFront] = useState(3);
-  const frontRef = useRef(3);
+  const frontRef = useRef(INITIAL_FRONT);
   const cycleTlRef = useRef<gsap.core.Timeline | null>(null);
   const isHoveredRef = useRef(false);
   const isVisibleRef = useRef(true);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
-
-  useEffect(() => {
-    frontRef.current = front;
-  }, [front]);
 
   useGSAP(
     () => {
@@ -42,7 +38,6 @@ export default function BookStack() {
 
       const mm = gsap.matchMedia();
 
-      // Gentle continuous float on outer stack
       gsap.to(floatEl, {
         y: -8,
         duration: 3,
@@ -59,6 +54,7 @@ export default function BookStack() {
         (context) => {
           const { isDesktop } = context.conditions as { isDesktop: boolean };
           const spreadX = isDesktop ? 36 : 20;
+          const slideOutX = isDesktop ? 170 : 110;
           const cards = gsap.utils.toArray<HTMLElement>(
             wrapper.querySelectorAll(".fan-book")
           );
@@ -66,11 +62,21 @@ export default function BookStack() {
 
           let killed = false;
 
+          const applyZ = (frontIdx: number, topOverrideIdx?: number) => {
+            cards.forEach((card) => {
+              const idx = Number(card.dataset.idx ?? 0);
+              const slot = getSlot(idx, frontIdx);
+              const z = idx === topOverrideIdx ? 20 : 10 - Math.abs(slot);
+              gsap.set(card, { zIndex: z });
+            });
+          };
+
           const positionImmediate = (f: number) => {
             cards.forEach((card) => {
               const idx = Number(card.dataset.idx ?? 0);
               const slot = getSlot(idx, f);
               gsap.set(card, {
+                zIndex: 10 - Math.abs(slot),
                 rotation: slot * 8.5,
                 x: slot * spreadX,
                 y: Math.abs(slot) * 10,
@@ -83,6 +89,12 @@ export default function BookStack() {
 
           const runCycle = () => {
             if (killed) return;
+            const currentFront = frontRef.current;
+            const nextFront = (currentFront + 1) % TOTAL;
+            const nextCard = cards.find(
+              (c) => Number(c.dataset.idx ?? -1) === nextFront
+            );
+
             const tl = gsap.timeline({
               onComplete: () => {
                 if (!killed) runCycle();
@@ -94,52 +106,79 @@ export default function BookStack() {
               tl.pause();
             }
 
-            // a) Pause open
+            // 1) Pause open
             tl.to({}, { duration: 1.4 });
 
-            // b) Close into neat stack
+            // 2) Close into neat stack (no stagger)
             tl.to(cards, {
-              rotation: (i) => (i - 3) * 1.1,
+              rotation: (_, el) => {
+                const idx = Number((el as HTMLElement).dataset.idx ?? 0);
+                return getSlot(idx, currentFront) * 1.2;
+              },
               x: 0,
               y: 0,
               scale: 0.96,
               duration: 0.8,
               ease: "power2.inOut",
-              stagger: 0.02,
             });
 
-            // c) Swap front book while stacked
+            if (nextCard) {
+              // 3) Slide next book out to the right
+              tl.to(nextCard, {
+                x: slideOutX,
+                y: -18,
+                rotation: 14,
+                scale: 0.98,
+                duration: 0.5,
+                ease: "power2.inOut",
+              });
+
+              // 4) Bring it to top layer while clear of stack
+              tl.call(() => {
+                gsap.set(nextCard, { zIndex: 20 });
+              });
+
+              // 5) Slide back onto the top of the stack
+              tl.to(nextCard, {
+                x: 0,
+                y: 0,
+                rotation: 0,
+                scale: 1,
+                duration: 0.55,
+                ease: "power3.out",
+              });
+            }
+
+            // 6) Update front index & reassign z-indices cleanly
             tl.call(() => {
-              const nextFront = (frontRef.current + 1) % TOTAL;
               frontRef.current = nextFront;
-              setFront(nextFront);
+              applyZ(nextFront, nextFront);
             });
 
-            // Brief beat so React applies new z-index cleanly
-            tl.to({}, { duration: 0.06 });
+            // 7) Brief beat
+            tl.to({}, { duration: 0.15 });
 
-            // d) Fan open with new book in front
+            // 8) Fan open with new front book
             tl.to(cards, {
               rotation: (_, el) => {
                 const idx = Number((el as HTMLElement).dataset.idx ?? 0);
-                return getSlot(idx, frontRef.current) * 8.5;
+                return getSlot(idx, nextFront) * 8.5;
               },
               x: (_, el) => {
                 const idx = Number((el as HTMLElement).dataset.idx ?? 0);
-                return getSlot(idx, frontRef.current) * spreadX;
+                return getSlot(idx, nextFront) * spreadX;
               },
               y: (_, el) => {
                 const idx = Number((el as HTMLElement).dataset.idx ?? 0);
-                return Math.abs(getSlot(idx, frontRef.current)) * 10;
+                return Math.abs(getSlot(idx, nextFront)) * 10;
               },
               scale: (_, el) => {
                 const idx = Number((el as HTMLElement).dataset.idx ?? 0);
-                const slot = getSlot(idx, frontRef.current);
+                const slot = getSlot(idx, nextFront);
                 return slot === 0 ? 1.03 : 1 - Math.abs(slot) * 0.025;
               },
               duration: 1.0,
-              ease: "back.out(1.4)",
-              stagger: 0.02,
+              ease: "back.out(1.3)",
             });
           };
 
@@ -216,14 +255,13 @@ export default function BookStack() {
         }}
         className="relative flex h-full w-full items-center justify-center"
       >
-        {/* Dynamic ground shadow */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute bottom-3 h-7 w-64 sm:w-80 rounded-full bg-vino-950/15 blur-xl"
         />
 
         {BOOKS.map((book, idx) => {
-          const slot = getSlot(idx, front);
+          const slot = getSlot(idx, INITIAL_FRONT);
           const z = 10 - Math.abs(slot);
           return (
             <div
@@ -241,7 +279,7 @@ export default function BookStack() {
                 fill
                 sizes="(max-width: 640px) 128px, 176px"
                 className="object-cover"
-                priority={idx === 3}
+                priority={idx === INITIAL_FRONT}
               />
             </div>
           );

@@ -21,9 +21,13 @@ export const SITE_URL = "https://aprende.biomagnetismobens.pe";
 export const HOTMART_PACK_URL = "#";
 
 export const PRICE = 49.99;
-export const PRICE_BEFORE = 99.98;
-export const DISCOUNT_PCT = 50;
+export const PRICE_BEFORE = 249;
+export const DISCOUNT_PCT = 80;
 export const DEADLINE = "2026-12-31T23:59:59-05:00";
+
+export function fmtUSD(n: number) {
+  return Number.isInteger(n) ? `US$ ${n}` : `US$ ${n.toFixed(2)}`;
+}
 
 export const WHATSAPP =
   "https://wa.me/51972776329?text=Hola%20Bencio%2C%20tengo%20una%20duda%20sobre%20el%20Pack%20de%20Salud%202027";

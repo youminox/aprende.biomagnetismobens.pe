@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   DISCOUNT_PCT,
+  fmtUSD,
   INSTAGRAM,
   LINKS,
   PRICE,
@@ -86,7 +87,7 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
       />
 
-      <Header ctaHref="/pack" ctaLabel="Pack 2027 (-50%)" />
+      <Header ctaHref="/pack" ctaLabel={`Pack 2027 (-${DISCOUNT_PCT}%)`} />
 
       <main className="overflow-x-clip">
         {/* 1. Hero */}
@@ -255,10 +256,10 @@ export default function HomePage() {
                 </p>
                 <div className="flex flex-wrap items-baseline gap-3">
                   <span className="text-vino-200 line-through text-lg">
-                    US$ {PRICE_BEFORE.toFixed(2)}
+                    {fmtUSD(PRICE_BEFORE)}
                   </span>
                   <span className="font-serif text-4xl font-bold">
-                    US$ {PRICE.toFixed(2)}
+                    {fmtUSD(PRICE)}
                   </span>
                 </div>
                 <div>
@@ -310,7 +311,7 @@ export default function HomePage() {
                 </div>
                 <div className="mt-6 pt-5 border-t border-vino-100 flex items-center justify-between">
                   <span className="text-xs font-semibold text-gris">
-                    50% off hasta el 31/12/2026
+                    {DISCOUNT_PCT}% off hasta el 31/12/2026
                   </span>
                   <Link
                     href="/pack"
