@@ -17,8 +17,7 @@ export interface BookItem {
 
 export const SITE_URL = "https://aprende.biomagnetismobens.pe";
 
-// TODO: Reemplazar "#" por el enlace real de checkout en Hotmart cuando esté listo.
-export const HOTMART_PACK_URL = "#";
+export const HOTMART_PACK_URL = "https://pay.hotmart.com/Q108853459K";
 
 export const PRICE = 49.99;
 export const PRICE_BEFORE = 249;
