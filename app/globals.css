@@ -1,26 +1,90 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --vino-50: #fdf4f6;
+  --vino-100: #f8edf0;
+  --vino-200: #f0e5e8;
+  --vino-300: #ddc8ce;
+  --vino-600: #9f233b;
+  --vino-700: #8c1e34;
+  --vino-800: #7d1b2e;
+  --vino-950: #3d0b16;
+  --tinta: #121212;
+  --gris: #65545a;
+  --crema: #f7f1e8;
+  --papel: #fbf8f3;
+  --terracota: #b8452f;
+  --emociones: #5b2a4e;
+  --nutricion: #1f4d3a;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-vino-50: var(--vino-50);
+  --color-vino-100: var(--vino-100);
+  --color-vino-200: var(--vino-200);
+  --color-vino-300: var(--vino-300);
+  --color-vino-600: var(--vino-600);
+  --color-vino-700: var(--vino-700);
+  --color-vino-800: var(--vino-800);
+  --color-vino-950: var(--vino-950);
+  --color-tinta: var(--tinta);
+  --color-gris: var(--gris);
+  --color-crema: var(--crema);
+  --color-papel: var(--papel);
+  --color-terracota: var(--terracota);
+  --color-emociones: var(--emociones);
+  --color-nutricion: var(--nutricion);
+  --font-sans: var(--font-assistant), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: auto;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--font-assistant), ui-sans-serif, system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.book-shadow {
+  box-shadow:
+    -6px 10px 24px -6px rgba(18, 18, 18, 0.28),
+    0 2px 6px rgba(18, 18, 18, 0.12);
+}
+
+.paper-bg {
+  background-color: var(--crema);
+  background-image: radial-gradient(rgba(18, 18, 18, 0.035) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
 }
