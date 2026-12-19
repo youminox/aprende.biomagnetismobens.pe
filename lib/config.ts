@@ -19,9 +19,9 @@ export const SITE_URL = "https://aprende.biomagnetismobens.pe";
 
 export const HOTMART_PACK_URL = "https://pay.hotmart.com/Q108853459K";
 
-export const PRICE = 49.99;
+export const PRICE = 39.99;
 export const PRICE_BEFORE = 249;
-export const DISCOUNT_PCT = 80;
+export const DISCOUNT_PCT = 84;
 export const DEADLINE = "2026-12-31T23:59:59-05:00";
 
 export function fmtUSD(n: number) {
