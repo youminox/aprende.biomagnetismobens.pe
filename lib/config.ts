@@ -16,6 +16,8 @@ export interface BookItem {
 }
 
 export const SITE_URL = "https://aprende.biomagnetismobens.pe";
+export const LEGAL_OWNER = "CARLOS EDEN LINGAN BORJA";
+export const LEGAL_EMAIL = "info@charlielingan.com";
 
 export const HOTMART_PACK_URL = "https://pay.hotmart.com/Q108853459K";
 

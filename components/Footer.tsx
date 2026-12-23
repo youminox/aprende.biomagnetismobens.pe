@@ -37,6 +37,14 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link
+                  href="/carlos-eden-lingan-borja"
+                  className="hover:text-white transition-colors"
+                >
+                  Titularidad y transparencia
+                </Link>
+              </li>
+              <li>
                 <a
                   href={LINKS.curso}
                   target="_blank"
@@ -118,12 +126,24 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-white/10 pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-vino-200/75">
-          <p className="max-w-2xl leading-relaxed">
-            Material educativo. No sustituye la evaluación, diagnóstico ni el
-            tratamiento indicado por profesionales de salud.
+        <div className="mt-10 border-t border-white/10 pt-6 flex flex-col gap-3 text-xs text-vino-200/75">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <p className="max-w-2xl leading-relaxed">
+              Material educativo. No sustituye la evaluación, diagnóstico ni el
+              tratamiento indicado por profesionales de salud.
+            </p>
+            <p className="shrink-0">© 2026 Bencio Lingán · Biomagnetismo Bens</p>
+          </div>
+          <p className="text-vino-100/90">
+            Esta web es Propiedad de{" "}
+            <Link
+              href="/carlos-eden-lingan-borja"
+              className="font-semibold text-white underline decoration-vino-300/70 underline-offset-2 hover:text-vino-50"
+            >
+              CARLOS EDEN LINGAN BORJA
+            </Link>
+            .
           </p>
-          <p className="shrink-0">© 2026 Bencio Lingán · Biomagnetismo Bens</p>
         </div>
       </div>
     </footer>
